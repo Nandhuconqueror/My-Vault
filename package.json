@@ -1,6 +1,6 @@
 {
   "name": "com.myvault.app",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
@@ -8,13 +8,21 @@
     "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "android:apk": "cd android && gradlew.bat assembleDebug",
+    "android:release-apk": "cd android && gradlew.bat assembleRelease"
   },
   "dependencies": {
+    "@op-engineering/op-sqlite": "^19.0.8",
+    "@react-native/new-app-screen": "0.89.1",
+    "@react-navigation/bottom-tabs": "^7.23.0",
+    "@react-navigation/native": "^7.5.4",
+    "@react-navigation/native-stack": "^7.21.3",
     "react": "19.3.0",
     "react-native": "0.89.1",
-    "@react-native/new-app-screen": "0.89.1",
-    "react-native-safe-area-context": "^5.5.2"
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-screens": "^4.31.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
@@ -38,5 +46,8 @@
   },
   "engines": {
     "node": ">= 22.11.0"
+  },
+  "op-sqlite": {
+    "sqlcipher": true
   }
 }
